@@ -1,0 +1,6 @@
+{
+  "name": "گلاس‌پلن",
+  "description": "دستیار شخصی مدیریت کارهای روزمره، هزینه‌ها، درآمد، هدف‌ها و یادآوری‌ها با طراحی لیکوید گلاس iOS 27 و نمودار پیشرفت هفتگی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

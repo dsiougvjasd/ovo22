@@ -1,0 +1,251 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: "Vazirmatn", system-ui, -apple-system, sans-serif;
+    --font-mono: "IBM Plex Mono", "Vazirmatn", monospace;
+
+    /* Luminous Light Liquid Glass Tokens */
+    --glass-bg: rgba(255, 255, 255, 0.56);
+    --glass-bg-elevated: rgba(255, 255, 255, 0.72);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.36);
+    --glass-bg-dock: rgba(255, 255, 255, 0.62);
+    --glass-border: rgba(255, 255, 255, 0.72);
+    --glass-border-outer: rgba(15, 23, 42, 0.08);
+    --glass-shadow:
+      0 18px 42px -18px rgba(15, 42, 67, 0.16),
+      0 4px 14px -4px rgba(15, 42, 67, 0.06),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.35);
+    --glass-shadow-dock:
+      0 22px 50px -14px rgba(10, 35, 62, 0.24),
+      0 6px 20px -6px rgba(10, 35, 62, 0.1),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.95),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.45);
+    --glass-lens: linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(232, 245, 252, 0.72) 100%
+    );
+    --glass-lens-shadow:
+      0 8px 20px -6px rgba(14, 116, 144, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 1);
+  }
+
+  .dark {
+    /* Obsidian Dark Liquid Glass Tokens */
+    --glass-bg: rgba(16, 26, 40, 0.52);
+    --glass-bg-elevated: rgba(20, 33, 52, 0.72);
+    --glass-bg-subtle: rgba(255, 255, 255, 0.06);
+    --glass-bg-dock: rgba(15, 25, 40, 0.64);
+    --glass-border: rgba(255, 255, 255, 0.16);
+    --glass-border-outer: rgba(255, 255, 255, 0.08);
+    --glass-shadow:
+      0 20px 46px -18px rgba(0, 0, 0, 0.55),
+      0 6px 18px -6px rgba(0, 0, 0, 0.35),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.18),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+    --glass-shadow-dock:
+      0 24px 54px -14px rgba(0, 0, 0, 0.72),
+      0 8px 24px -6px rgba(0, 0, 0, 0.45),
+      inset 0 1.5px 0 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 0 rgba(255, 255, 255, 0.06);
+    --glass-lens: linear-gradient(
+      145deg,
+      rgba(56, 189, 248, 0.26) 0%,
+      rgba(20, 184, 166, 0.16) 100%
+    );
+    --glass-lens-shadow:
+      0 8px 22px -6px rgba(2, 132, 199, 0.4),
+      inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    background-color: #eef5f9;
+    color: #0f172a;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+
+  .dark body {
+    background-color: #050b14;
+    color: #f1f5f9;
+  }
+}
+
+/* Liquid Glass Optical Surfaces */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(185%);
+  -webkit-backdrop-filter: blur(28px) saturate(185%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-panel-elevated {
+  background: var(--glass-bg-elevated);
+  backdrop-filter: blur(36px) saturate(200%);
+  -webkit-backdrop-filter: blur(36px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-dock);
+}
+
+.glass-subtle {
+  background: var(--glass-bg-subtle);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid var(--glass-border-outer);
+}
+
+.glass-dock {
+  background: var(--glass-bg-dock);
+  backdrop-filter: blur(34px) saturate(210%);
+  -webkit-backdrop-filter: blur(34px) saturate(210%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-dock);
+}
+
+.glass-lens {
+  background: var(--glass-lens);
+  box-shadow: var(--glass-lens-shadow);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.dark .glass-lens {
+  border: 1px solid rgba(125, 211, 252, 0.28);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(2, 132, 199, 0.55);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+
+.dark .glass-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+}
+
+.dark .glass-input:focus {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(56, 189, 248, 0.6);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+/* Specular highlight refraction sheen */
+.glass-specular {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-specular::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.06) 28%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  border-radius: inherit;
+}
+
+.dark .glass-specular::before {
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0.02) 30%,
+    rgba(255, 255, 255, 0) 58%
+  );
+}
+
+/* Floating ambient caustic orbs (compositor transform only) */
+@keyframes float-orb-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(4vw, -3vh, 0) scale(1.08);
+  }
+}
+
+@keyframes float-orb-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-3.5vw, 4vh, 0) scale(1.05);
+  }
+}
+
+.animate-orb-a {
+  animation: float-orb-a 18s ease-in-out infinite;
+}
+
+.animate-orb-b {
+  animation: float-orb-b 22s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-orb-a,
+  .animate-orb-b {
+    animation: none;
+  }
+}
+
+/* Numeric precision */
+.font-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area helper */
+.pb-safe-dock {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.45);
+}
+
+/* Recharts RTL tooltip container override */
+.recharts-default-tooltip {
+  direction: rtl;
+  text-align: right;
+}
